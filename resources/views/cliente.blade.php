@@ -10,16 +10,15 @@
             background: #f2f2f2;
         }
 
-        /* HEADER */
         .header {
             background: #00a82d;
             text-align: center;
             padding: 50px;
             font-size: 32px;
             font-weight: bold;
+            color: white;
         }
 
-        /* CONTENEDOR */
         .container {
             display: flex;
             padding: 30px;
@@ -37,7 +36,6 @@
             line-height: 1.6;
         }
 
-        /* SECCIÓN EXTRA */
         .section {
             background: white;
             margin: 20px 30px;
@@ -45,7 +43,6 @@
             border-radius: 10px;
         }
 
-        /* CARDS */
         .cards {
             display: flex;
             gap: 15px;
@@ -60,7 +57,6 @@
             box-shadow: 0 0 10px rgba(0,0,0,0.1);
         }
 
-        /* FORM */
         .form-container {
             margin: 20px 30px;
             background: white;
@@ -83,6 +79,11 @@
             color: white;
             border: none;
             border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #008f25;
         }
 
         .footer {
@@ -94,14 +95,11 @@
 
 <body>
 
-<!-- HEADER -->
 <div class="header">
     ELIMINA LAS PLAGAS DE FORMA SEGURA
 </div>
 
-<!-- CONTENIDO -->
 <div class="container">
-
     <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952">
 
     <div class="info">
@@ -112,10 +110,8 @@
             <li>Servicio confiable.</li>
         </ul>
     </div>
-
 </div>
 
-<!-- EXPERIENCIA -->
 <div class="section">
     <h3>¿Por qué elegirnos?</h3>
     <ul>
@@ -126,15 +122,13 @@
     </ul>
 </div>
 
-<!-- SERVICIOS -->
 <div class="cards">
-    <div class="card"><strong>Insectos</strong> Cucarachas, hormigas</div>
-    <div class="card"><strong>Roedores</strong> Ratas y ratones</div>
-    <div class="card"><strong>Termitas</strong> Protección estructural</div>
-    <div class="card"><strong>Preventivo</strong> Limpieza continua</div>
+    <div class="card"><strong>Insectos</strong><br>Cucarachas, hormigas</div>
+    <div class="card"><strong>Roedores</strong><br>Ratas y ratones</div>
+    <div class="card"><strong>Termitas</strong><br>Protección estructural</div>
+    <div class="card"><strong>Preventivo</strong><br>Limpieza continua</div>
 </div>
 
-<!-- MISIÓN Y VISIÓN -->
 <div class="section">
     <h3>Misión</h3>
     <p>
@@ -151,29 +145,32 @@
 <div class="form-container">
     <h3>Formulario</h3>
 
-    <form action="/guardar" method="POST">
+    <form action="{{ url('/guardar') }}" method="POST">
         @csrf
 
         <input type="text" name="nombre" placeholder="Nombre" required>
         <input type="text" name="telefono" placeholder="Teléfono" required>
         <input type="text" name="direccion" placeholder="Dirección" required>
 
-        <select name="tipo_servicio">
-            <option>Control de insectos</option>
-            <option>Control de roedores</option>
-            <option>Tratamiento contra termitas</option>
-            <option>Fumigación preventiva</option>
+        <select name="tipo_servicio" required>
+            <option value="Control de insectos">Control de insectos</option>
+            <option value="Control de roedores">Control de roedores</option>
+            <option value="Tratamiento contra termitas">Tratamiento contra termitas</option>
+            <option value="Fumigación preventiva">Fumigación preventiva</option>
         </select>
+
+        <input type="date" name="fecha" required>
+        <input type="time" name="hora" required>
 
         <button type="submit">Enviar</button>
 
+        <!-- MENSAJE -->
         @if(session('success'))
             <p style="color:green">{{ session('success') }}</p>
         @endif
     </form>
 </div>
 
-<!-- FOOTER -->
 <div class="footer">
     <strong>Contáctanos</strong><br>
     Teléfono: 656 XXX XXX<br>

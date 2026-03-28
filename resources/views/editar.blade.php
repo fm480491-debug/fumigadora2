@@ -10,16 +10,15 @@
             background: #f2f2f2;
         }
 
-        /* HEADER */
         .header {
             background: #00a82d;
             padding: 20px;
             text-align: center;
             font-size: 28px;
             font-weight: bold;
+            color: white;
         }
 
-        /* CONTENEDOR */
         .container {
             display: flex;
             justify-content: center;
@@ -27,7 +26,6 @@
             height: 80vh;
         }
 
-        /* FORMULARIO */
         .form-box {
             background: white;
             padding: 30px;
@@ -70,52 +68,57 @@
             text-decoration: none;
             color: #333;
         }
-
-        .back:hover {
-            text-decoration: underline;
-        }
     </style>
 </head>
 
 <body>
 
-<!-- HEADER -->
 <div class="header">
     Editar Servicio
 </div>
 
-<!-- FORM -->
 <div class="container">
     <div class="form-box">
 
         <h2>Modificar datos</h2>
 
-        <form action="/actualizar/{{ $servicio->id }}" method="POST">
+        <form action="{{ url('/actualizar/'.$servicio->id) }}" method="POST">
             @csrf
 
+            <!-- NOMBRE -->
             <input type="text" name="nombre" value="{{ $servicio->nombre }}" required>
+
+            <!-- TELÉFONO -->
             <input type="text" name="telefono" value="{{ $servicio->telefono }}" required>
+
+            <!-- DIRECCIÓN -->
             <input type="text" name="direccion" value="{{ $servicio->direccion }}" required>
 
-            <select name="tipo_servicio">
-                <option {{ $servicio->tipo_servicio == 'Control de insectos' ? 'selected' : '' }}>
+            <!-- TIPO DE SERVICIO -->
+            <select name="tipo_servicio" required>
+                <option value="Control de insectos" {{ $servicio->tipo_servicio == 'Control de insectos' ? 'selected' : '' }}>
                     Control de insectos
                 </option>
-                <option {{ $servicio->tipo_servicio == 'Control de roedores' ? 'selected' : '' }}>
+                <option value="Control de roedores" {{ $servicio->tipo_servicio == 'Control de roedores' ? 'selected' : '' }}>
                     Control de roedores
                 </option>
-                <option {{ $servicio->tipo_servicio == 'Tratamiento contra termitas' ? 'selected' : '' }}>
+                <option value="Tratamiento contra termitas" {{ $servicio->tipo_servicio == 'Tratamiento contra termitas' ? 'selected' : '' }}>
                     Tratamiento contra termitas
                 </option>
-                <option {{ $servicio->tipo_servicio == 'Fumigación preventiva' ? 'selected' : '' }}>
+                <option value="Fumigación preventiva" {{ $servicio->tipo_servicio == 'Fumigación preventiva' ? 'selected' : '' }}>
                     Fumigación preventiva
                 </option>
             </select>
 
+            <!-- FECHA -->
+            <input type="date" name="fecha" value="{{ $servicio->fecha ?? '' }}" required>
+
+            <!-- HORA -->
+            <input type="time" name="hora" value="{{ $servicio->hora ?? '' }}" required>
+
+            <!-- BOTÓN -->
             <button type="submit" class="btn">Actualizar</button>
         </form>
-
-        <a href="/admin" class="back">← Volver al panel</a>
 
     </div>
 </div>

@@ -77,7 +77,37 @@ public function agenda()
     $servicios = DB::table('servicios')->get();
     return view('agenda', compact('servicios'));
 }
+public function guardar(Request $request)
+{
+    Servicio::create([
+        'nombre' => $request->nombre,
+        'telefono' => $request->telefono,
+        'direccion' => $request->direccion,
+        'tipo_servicio' => $request->tipo_servicio,
+        'fecha' => $request->fecha,
+        'hora' => $request->hora
+    ]);
+
+    return back()->with('success', 'Servicio guardado correctamente');
 }
 
+public function actualizar(Request $request, $id)
+{
+    $servicio = Servicio::find($id);
+
+    $servicio->update([
+        'nombre' => $request->nombre,
+        'telefono' => $request->telefono,
+        'direccion' => $request->direccion,
+        'tipo_servicio' => $request->tipo_servicio,
+        'fecha' => $request->fecha,
+        'hora' => $request->hora
+    ]);
+
+    return redirect('/admin')->with('success', 'Servicio actualizado');
+}
   
+}
+
+
 

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
+    <meta charset="UTF-8">
     <title>Panel Admin</title>
 
     <style>
@@ -14,8 +15,11 @@
         .header {
             background: #00a82d;
             padding: 20px;
-            text-align: center;
-            font-size: 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            font-size: 24px;
             font-weight: bold;
         }
 
@@ -39,7 +43,7 @@
 
         /* BOTONES */
         .btn {
-            padding: 10px 15px;
+            padding: 8px 12px;
             background: #00a82d;
             color: white;
             border: none;
@@ -49,6 +53,14 @@
 
         .btn:hover {
             background: #008f25;
+        }
+
+        .logout-btn {
+            background: red;
+        }
+
+        .logout-btn:hover {
+            background: darkred;
         }
 
         /* TABLA */
@@ -68,13 +80,27 @@
             background: #eee;
         }
 
+        .empty {
+            text-align: center;
+            color: gray;
+        }
+
     </style>
 </head>
 
 <body>
 
+<!-- HEADER -->
 <div class="header">
-    Panel de Administrador
+    <div>Panel de Administrador</div>
+
+    <form method="POST" action="/logout">
+        @csrf
+        <button type="submit" class="btn logout-btn"
+            onclick="return confirm('¿Cerrar sesión?')">
+            Cerrar sesión
+        </button>
+    </form>
 </div>
 
 <div class="container">
@@ -84,52 +110,63 @@
 
     <div class="card">
         <table>
-<tr>
-    <th>Nombre</th>
-    <th>Teléfono</th>
-    <th>Dirección</th>
-    <th>Servicio</th>
-    <th>Acciones</th>
-</tr>
+            <tr>
+                <th>Nombre</th>
+                <th>Teléfono</th>
+                <th>Dirección</th>
+                <th>Servicio</th>
+                <th>Fecha</th> 
+                <th>Hora</th>  
+                <th>Acciones</th>
+            </tr>
 
-@foreach($servicios as $s)
-<tr>
-    <td>{{ $s->nombre }}</td>
-    <td>{{ $s->telefono }}</td>
-    <td>{{ $s->direccion }}</td>
-    <td>{{ $s->tipo_servicio }}</td>
-    <td>
-        <a href="/editar/{{ $s->id }}">
-            <button class="btn">Modificar</button>
-        </a>
-    </td>
-</tr>
-@endforeach
+            @forelse($servicios as $s)
+            <tr>
+                <td>{{ $s->nombre }}</td>
+                <td>{{ $s->telefono }}</td>
+                <td>{{ $s->direccion }}</td>
+                <td>{{ $s->tipo_servicio }}</td>
+                <td>{{ $s->fecha }}</td> 
+                <td>{{ $s->hora }}</td> 
+                <td>
+                    <a href="/editar/{{ $s->id }}">
+                        <button class="btn">Modificar</button>
+                    </a>
+                </td>
+            </tr>
+            @empty
+            <tr>
+                <td colspan="7" class="empty">No hay servicios registrados</td>
+            </tr>
+            @endforelse
 
-</table>
+        </table>
     </div>
 
     <!-- REPORTES -->
     <h2>Reportes</h2>
 
     <div class="card">
-    <p>Servicio por mes</p>
-    <a href="/reporte/servicios"><button class="btn">Ver reporte</button></a>
+        <p>Servicio por mes</p>
+        <a href="/reporte/servicios"><button class="btn">Ver reporte</button></a>
+    </div>
+
+    <div class="card">
+        <p>Tipos de plagas más comunes</p>
+        <a href="/reporte/plagas"><button class="btn">Ver reporte</button></a>
+    </div>
+
+    <div class="card">
+        <p>Clientes frecuentes</p>
+        <a href="/reporte/clientes"><button class="btn">Ver reporte</button></a>
+    </div>
+
+    <div class="card">
+        <p>Agenda / Calendario</p>
+        <a href="/agenda"><button class="btn">Modificar fechas</button></a>
+    </div>
+
 </div>
 
-<div class="card">
-    <p>Tipos de plagas más comunes</p>
-    <a href="/reporte/plagas"><button class="btn">Ver reporte</button></a>
-</div>
-
-<div class="card">
-    <p>Clientes frecuentes</p>
-    <a href="/reporte/clientes"><button class="btn">Ver reporte</button></a>
-</div>
-
-<div class="card">
-    <p>Agenda / Calendario</p>
-    <a href="/agenda"><button class="btn">Modificar fechas</button></a>
-</div>
 </body>
 </html>

@@ -10,6 +10,8 @@ class Servicio extends Model
         'nombre',
         'telefono',
         'direccion',
-        'tipo_servicio'
+        'tipo_servicio',
+        'fecha',
+        'hora'
     ];
 }
