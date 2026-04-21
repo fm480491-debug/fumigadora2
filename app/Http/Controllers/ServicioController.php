@@ -44,7 +44,7 @@ public function reporteServicios()
     $datos = DB::table('servicios')
         ->select(
             DB::raw('COUNT(*) as total'),
-            DB::raw("strftime('%m', created_at) as mes")
+            DB::raw("MONTH(created_at) as mes")
         )
         ->groupBy('mes')
         ->get();

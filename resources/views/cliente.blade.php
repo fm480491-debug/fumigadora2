@@ -103,7 +103,11 @@
     <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952">
 
     <div class="info">
-        <ul>
+         <h2>Fumigadora Juárez</h2>
+         <p>
+            En Fumigadora Juárez, nos dedicamos a proteger tu hogar y negocio de las plagas. Con años de experiencia, ofrecemos servicios de control de insectos, roedores, termitas y fumigación preventiva. Nuestro equipo altamente capacitado utiliza métodos seguros y efectivos para garantizar un ambiente libre de plagas. Confía en nosotros para mantener tu espacio saludable y protegido.
+        </p>
+             <ul>
             <li>Soluciones efectivas y seguras.</li>
             <li>Eliminamos todo tipo de plagas.</li>
             <li>Personal capacitado.</li>
@@ -121,8 +125,11 @@
         <li>Compromiso con la salud</li>
     </ul>
 </div>
+    
+    
 
 <div class="cards">
+    <h3>Nuestros Servicios</h3>
     <div class="card"><strong>Insectos</strong><br>Cucarachas, hormigas</div>
     <div class="card"><strong>Roedores</strong><br>Ratas y ratones</div>
     <div class="card"><strong>Termitas</strong><br>Protección estructural</div>
